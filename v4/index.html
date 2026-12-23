@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI4DM</title>
+<meta name="claude:search" content="AI4DM is a website for architecture students that collects AI workflow examples from social media and the web. Visitors browse a gallery sorted into Rhino and Grasshopper, Rendering, Drawings and Others, open credited example pages, and read setup guides, including McNeel's Rhino MCP. It is a minimal white site with black text and thin linework, a large animated title and a self-drawing building line drawing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#000;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:#000}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #000;outline-offset:2px}
+.m{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.view[hidden]{display:none}
+.top{display:flex;flex-wrap:wrap;border-bottom:1px solid #000;background:#fff}
+.top a{text-decoration:none;padding:20px 26px;border-right:1px solid #000;font-size:14px}
+.top a:hover,.top a.on{background:#000;color:#fff;text-decoration:none}
+.top .brand{font-family:'IBM Plex Mono',monospace;font-weight:500;letter-spacing:.08em;font-size:13px;padding:20px 30px}
+.top nav{display:flex;flex-wrap:wrap;flex:1}
+.top .sheet{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:20px 30px;border-left:1px solid #000;border-right:0}
+.foot{border-top:1px solid #000;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font:12px 'IBM Plex Mono',monospace}
+.foot span{display:flex;gap:24px;flex-wrap:wrap}
+.pad{padding-inline:clamp(16px,4vw,48px)}
+.card{display:flex;flex-direction:column;border:1px solid #000;text-decoration:none;color:#000;background:#fff}
+.card:hover{outline:2px solid #000;text-decoration:none}
+.card .img{aspect-ratio:4/3;border-bottom:1px solid #000;position:relative}
+.tag{position:absolute;top:0;left:0;background:#fff;border-right:1px solid #000;border-bottom:1px solid #000;padding:4px 8px;font:11px 'IBM Plex Mono',monospace}
+.tag.r{left:auto;right:0;border:0;background:#000;color:#fff}
+.card .b{padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .k{font:11px 'IBM Plex Mono',monospace}
+.card .t{font-size:16px;font-weight:500;line-height:1.3}
+.card .s{font:11px 'IBM Plex Mono',monospace;color:#555}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.05;margin:0}
+.btn{display:inline-block;padding:15px 22px;border:1px solid #000;text-decoration:none;font-size:15px}
+.btn.solid{background:#000;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<div class="view" id="v-home">
+<style>
+.hero-wrap{position:relative}
+.hero{position:sticky;top:0;height:100svh;overflow:hidden;background:#fff;--H:100svh}
+.hero .mini{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,3vw,40px);font:13px 'IBM Plex Mono',monospace}
+.hero .mini a{text-decoration:none;padding:6px 10px}
+.hero .mini a:hover{background:#000;color:#fff}
+.bld{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;padding-top:48px}
+.bld svg{width:min(720px,62vw);max-height:74svh;height:auto;overflow:visible}
+.ln{fill:none;stroke:#c4c4c4;stroke-width:1;stroke-linecap:round}
+.occ{fill:#fff}
+@keyframes rise{from{transform:translateY(calc(var(--H) - var(--y) + 40px))}to{transform:translateY(calc(-1 * var(--y) - 64px))}}
+.lanes{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:difference;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:2vw}
+.lanes>div{position:relative}
+.rise{position:absolute;left:0;right:0;text-align:center;color:#fff;font:clamp(11px,1.1vw,16px) 'IBM Plex Mono',monospace;letter-spacing:.06em;white-space:nowrap;animation:rise var(--d) cubic-bezier(.1,.92,.9,.08) var(--dl) infinite both;will-change:transform}
+.rise b{display:inline-block;font-weight:400;animation:fx var(--d) linear var(--dl) infinite both;will-change:filter,opacity}
+@media(max-width:600px){.rise{white-space:normal;font-size:10px;line-height:1.3}}
+@keyframes fx{0%{filter:blur(14px);opacity:0;transform:scaleY(1.6)}13%{filter:blur(0);opacity:1;transform:none}87%{filter:blur(0);opacity:1;transform:none}100%{filter:blur(14px);opacity:0;transform:scaleY(1.6)}}
+.title{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.title h1{font-size:clamp(88px,17vw,260px);line-height:.9;font-weight:600;letter-spacing:-.05em;display:flex;align-items:center}
+.title span{display:inline-block;will-change:transform}
+.title h1>span{background-color:#000;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+.title .four{display:inline}
+.title .four{font-size:.75em;margin:0 .04em}
+.hint{position:absolute;bottom:28px;left:0;right:0;z-index:3;text-align:center;font:12px 'IBM Plex Mono',monospace;letter-spacing:.12em}
+.below{position:relative;z-index:4;background:#fff;border-top:1px solid #000}
+.intro{display:flex;flex-wrap:wrap;border-bottom:1px solid #000}
+.intro .l{flex:999 1 560px;padding-block:80px 72px;display:flex;flex-direction:column;gap:26px}
+.intro h2{font-size:clamp(36px,5vw,56px);max-width:900px}
+.intro p{margin:0;font-size:18px;max-width:620px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-bottom:1px solid #000}
+.three a{padding:40px clamp(16px,4vw,48px);border-right:1px solid #000;text-decoration:none;display:flex;flex-direction:column;gap:12px}
+.three a:last-child{border-right:0}
+.three a:hover{background:#000;color:#fff}.three a:hover .d{color:#fff}
+.three .n{font:12px 'IBM Plex Mono',monospace}
+.three .h{font-size:28px;font-weight:500}
+.three .d{font-size:15px;color:#333}
+.sec{padding-block:72px;display:flex;flex-direction:column;gap:32px;border-bottom:1px solid #000}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid #000;padding-bottom:16px}
+.sh h2{font-size:36px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+.sw div div{aspect-ratio:1;border:1px solid #000;margin-bottom:10px}
+</style>
+<div class="hero-wrap">
+  <section class="hero" aria-label="AI4DM">
+    <div class="bld" id="bld"><svg aria-hidden="true" viewBox="0 0 570 472">
+<path class="occ" d="M6.0,328.0 L245.0,466.0 L245.0,328.0 L6.0,190.0 Z"></path>
+<path class="occ" d="M404.4,374.0 L245.0,466.0 L245.0,328.0 L404.4,236.0 Z"></path>
+<path class="occ" d="M165.3,98.0 L404.4,236.0 L245.0,328.0 L6.0,190.0 Z"></path>
+<path class="ln" d="M6.0,328.0 L245.0,466.0"></path>
+<path class="ln" d="M245.0,466.0 L245.0,328.0"></path>
+<path class="ln" d="M245.0,328.0 L6.0,190.0"></path>
+<path class="ln" d="M6.0,190.0 L6.0,328.0"></path>
+<path class="ln" d="M364.7,396.9 L245.0,466.0"></path>
+<path class="ln" d="M404.4,281.3 L404.4,374.0"></path>
+<path class="ln" d="M6.0,190.0 L86.2,143.7"></path>
+<path class="ln" d="M6.0,311.9 L245.0,449.9"></path>
+<path class="ln" d="M245.0,449.9 L350.8,388.9"></path>
+<path class="ln" d="M6.0,208.4 L245.0,346.4"></path>
+<path class="ln" d="M245.0,346.4 L261.1,337.1"></path>
+<path class="ln" d="M65.8,346.4 L65.8,242.9"></path>
+<path class="ln" d="M125.5,380.9 L125.5,277.4"></path>
+<path class="ln" d="M185.3,415.4 L185.3,311.9"></path>
+<path class="ln" d="M324.7,403.9 L324.7,373.8"></path>
+<path class="occ" d="M85.7,236.0 L404.4,420.0 L404.4,282.0 L85.7,98.0 Z"></path>
+<path class="occ" d="M563.7,328.0 L404.4,420.0 L404.4,282.0 L563.7,190.0 Z"></path>
+<path class="occ" d="M245.0,6.0 L563.7,190.0 L404.4,282.0 L85.7,98.0 Z"></path>
+<path class="ln" d="M85.7,236.0 L404.4,420.0"></path>
+<path class="ln" d="M404.4,420.0 L404.4,282.0"></path>
+<path class="ln" d="M404.4,282.0 L85.7,98.0"></path>
+<path class="ln" d="M85.7,98.0 L85.7,236.0"></path>
+<path class="ln" d="M563.7,328.0 L404.4,420.0"></path>
+<path class="ln" d="M404.4,282.0 L563.7,190.0"></path>
+<path class="ln" d="M563.7,190.0 L563.7,328.0"></path>
+<path class="ln" d="M245.0,6.0 L563.7,190.0"></path>
+<path class="ln" d="M85.7,98.0 L245.0,6.0"></path>
+<path class="ln" d="M85.7,167.0 L404.4,351.0"></path>
+<path class="ln" d="M404.4,351.0 L563.7,259.0"></path>
+<path class="ln" d="M125.5,259.0 L125.5,121.0"></path>
+<path class="ln" d="M165.3,282.0 L165.3,144.0"></path>
+<path class="ln" d="M205.2,305.0 L205.2,167.0"></path>
+<path class="ln" d="M245.0,328.0 L245.0,190.0"></path>
+<path class="ln" d="M284.9,351.0 L284.9,213.0"></path>
+<path class="ln" d="M324.7,374.0 L324.7,236.0"></path>
+<path class="ln" d="M364.5,397.0 L364.5,259.0"></path>
+<path class="ln" d="M444.2,397.0 L444.2,259.0"></path>
+<path class="ln" d="M484.0,374.0 L484.0,236.0"></path>
+<path class="ln" d="M523.9,351.0 L523.9,213.0"></path>
+<path class="ln" d="M101.6,98.0 L404.4,272.8"></path>
+<path class="ln" d="M404.4,272.8 L547.8,190.0"></path>
+<path class="occ" d="M300.8,157.8 L388.4,208.4 L388.4,176.2 L300.8,125.6 Z"></path>
+<path class="occ" d="M460.1,167.0 L388.4,208.4 L388.4,176.2 L460.1,134.8 Z"></path>
+<path class="occ" d="M372.5,84.2 L460.1,134.8 L388.4,176.2 L300.8,125.6 Z"></path>
+<path class="ln" d="M300.8,157.8 L388.4,208.4"></path>
+<path class="ln" d="M388.4,208.4 L388.4,176.2"></path>
+<path class="ln" d="M388.4,176.2 L300.8,125.6"></path>
+<path class="ln" d="M300.8,125.6 L300.8,157.8"></path>
+<path class="ln" d="M460.1,167.0 L388.4,208.4"></path>
+<path class="ln" d="M388.4,176.2 L460.1,134.8"></path>
+<path class="ln" d="M460.1,134.8 L460.1,167.0"></path>
+<path class="ln" d="M372.5,84.2 L460.1,134.8"></path>
+<path class="ln" d="M300.8,125.6 L372.5,84.2"></path>
+</svg></div>
+    <div class="lanes" aria-hidden="true">
+      <div><div class="rise" style="--y:440px;--d:11.5s;--dl:-3.5s;top:440px" data-n="CODEX"><b>CODEX</b></div></div>
+      <div><div class="rise" style="--y:280px;--d:10.5s;--dl:-5.5s;top:280px" data-n="CLAUDE"><b>CLAUDE</b></div></div>
+      <div><div class="rise" style="--y:620px;--d:10s;--dl:-7s;top:620px" data-n="NANOBANANA"><b>NANOBANANA</b></div></div>
+      <div><div class="rise" style="--y:380px;--d:9.5s;--dl:-8.5s;top:380px" data-n="CHATGPT"><b>CHATGPT</b></div></div>
+      <div><div class="rise" style="--y:160px;--d:9s;--dl:-2s;top:160px" data-n="RHINO + GRASSHOPPER"><b>RHINO + GRASSHOPPER</b></div></div>
+    </div>
+    <div class="mini">
+      <span style="font-weight:500;letter-spacing:.08em">AI4DM</span>
+      <span><a href="#resources">Resources</a><a href="#gallery">Gallery</a><a href="#nodes">Nodes</a></span>
+    </div>
+    <div class="title"><h1 aria-label="AI4DM"><span id="ai">AI</span><span id="dm"><span class="four">4</span>DM</span></h1></div>
+    <div class="hint" id="hint">SCROLL ↓</div>
+  </section>
+  <div class="spacer" style="height:1100px"></div>
+
+<div class="below">
+  <header class="top"><a class="brand" href="#home">AI4DM</a><nav><a href="#resources">Resources</a><a href="#gallery">Gallery</a><a href="#nodes">Nodes <span class="m" style="font-size:10px">SOON</span></a><a href="#home">About</a></nav><a class="sheet" href="#home">SHEET A-000</a></header>
+
+  <section class="intro">
+    <div class="l pad">
+      <div class="m" style="font-size:12px;letter-spacing:.08em">A CURATED GALLERY FOR ARCHITECTURE STUDENTS</div>
+      <h2>What AI can do for architectural design — collected, credited, explained.</h2>
+      <p>Examples of AI workflows found across the web, from napkin sketches to finished walkthroughs. Each one is credited to its creator, with notes on what it shows and the tools behind it.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn solid" href="#resources">Start with the basics →</a><a class="btn" href="#gallery">Browse the gallery</a></div>
+    </div>
+  </section>
+
+  <section class="three">
+    <a href="#resources"><span class="n">01</span><span class="h">Resources</span><span class="d">Start here: setup guides, prompting basics and notes on using AI in studio.</span><span class="n">ENTER →</span></a>
+    <a href="#gallery"><span class="n">02</span><span class="h">Gallery</span><span class="d">AI examples from social media and the web, sorted into Rhino &amp; Grasshopper, Rendering, Drawings and Others.</span><span class="n">ENTER →</span></a>
+    <a href="#nodes"><span class="n">03</span><span class="h">Nodes</span><span class="d">A node-based playground for prompting and image generation, step by step.</span><span class="n">COMING SOON</span></a>
+  </section>
+
+  <section class="sec pad">
+    <div class="sh"><div style="display:flex;flex-direction:column;gap:8px"><span class="m" style="font-size:12px">FEATURED COLLECTION · C-01</span><h2>One model, ten styles</h2></div><a class="m" style="font-size:12px" href="#gallery">VIEW COLLECTION →</a></div>
+    <div class="sw">
+      <div><div style="background:#9C9A94"></div><span class="m" style="font-size:12px">01 / Brutalist concrete</span></div>
+      <div><div style="background:#C98B4E"></div><span class="m" style="font-size:12px">02 / Timber pavilion</span></div>
+      <div><div style="background:#4A6FA5"></div><span class="m" style="font-size:12px">03 / Glass at dusk</span></div>
+      <div><div style="background:#6F8A4E"></div><span class="m" style="font-size:12px">04 / Overgrown ruin</span></div>
+    </div>
+  </section>
+
+  <section class="sec pad" style="border-bottom:0">
+    <div class="sh"><h2>Latest additions</h2><a class="m" style="font-size:12px" href="#gallery">ALL EXAMPLES →</a></div>
+    <div class="cards" id="latest"></div>
+    <p class="m" style="margin:0;font-size:11px;color:#555">Sample entries — images, titles and creators are placeholders.</p>
+  </section>
+
+  <footer class="foot"><span>All examples link to and credit their original creators.</span><span><a href="#home">Suggest an example</a><a href="#home">Request a removal</a><a href="#home">About</a></span></footer>
+</div>
+</div>
+</div>
+
+<!-- ============ RESOURCES ============ -->
+<div class="view" id="v-resources" hidden>
+<style>
+.ph{padding-block:56px 40px;border-bottom:1px solid #000;display:flex;flex-direction:column;gap:12px}
+.ph h1{font-size:clamp(40px,6vw,56px)}
+.ph p{margin:0;font-size:17px;max-width:680px}
+.rs{display:flex;flex-wrap:wrap}
+.side{flex:1 1 240px;border-right:1px solid #000;display:flex;flex-direction:column;align-self:flex-start;position:sticky;top:0;background:#fff;z-index:1}
+@media(max-width:820px){.side{position:static;flex:1 1 100%;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #000;align-self:stretch}.side button{border-bottom:0;border-right:1px solid #000;white-space:nowrap;padding:14px 20px;flex:none}}
+.side button{all:unset;cursor:pointer;padding:16px 32px;border-bottom:1px solid #000;font:13px 'IBM Plex Mono',monospace}
+.side button:hover,.side button.on{background:#000;color:#fff}
+.side button:focus-visible{outline:2px solid #000;outline-offset:-4px}
+.rmain{flex:999 1 560px;display:flex;flex-direction:column}
+.rmain section{padding:48px clamp(16px,4vw,48px);border-bottom:1px solid #000;display:flex;flex-direction:column;gap:20px;scroll-margin-top:0}
+.rmain h2{font-size:32px}
+.rmain p{margin:0;max-width:700px}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border:1px solid #000}
+.lv div{padding:24px;border-right:1px solid #000;display:flex;flex-direction:column;gap:8px}
+.lv div:last-child{border-right:0}
+.lv b{font-size:20px;font-weight:500}
+.rows>a{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid #000;text-decoration:none}
+.rows>a:hover{background:#f2f2f2}
+.guide{border-top:1px solid #000}
+.guide summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;padding:16px 0}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary:hover{background:#f2f2f2}
+.guide[open] .pm{transform:rotate(45deg)}
+.pm{display:inline-block;font-size:18px;line-height:1}
+.gd{border-top:1px solid #000;padding:24px 0 32px;display:flex;flex-direction:column;gap:20px}
+.gd h3{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;margin:0 0 10px}
+.gd ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.gd code{font:13px 'IBM Plex Mono',monospace;background:#f2f2f2;padding:1px 5px}
+.src{font-size:11px;color:#555;margin:0}
+.gcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 40px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st;border-top:1px solid #000}
+.steps li{counter-increment:st;display:grid;grid-template-columns:48px 1fr;gap:4px 16px;padding:14px 0;border-bottom:1px solid #000}
+.steps li::before{content:counter(st,decimal-leading-zero);font:12px 'IBM Plex Mono',monospace;grid-row:span 2;padding-top:3px}
+.steps b{font-weight:500}
+.steps span{font-size:15px;color:#333}
+.cmd li{list-style:none;margin-left:-18px}
+.cmd code{margin-right:8px}
+.pr{display:flex;flex-wrap:wrap;gap:8px;border:1px solid #000;padding:20px;font:15px 'IBM Plex Mono',monospace}
+.pr span{border-bottom:1px solid #000;padding-bottom:2px}
+</style>
+<header class="top"><a class="brand" href="#home">AI4DM</a><nav><a class="on" href="#resources">Resources</a><a href="#gallery">Gallery</a><a href="#nodes">Nodes <span class="m" style="font-size:10px">SOON</span></a><a href="#home">About</a></nav><a class="sheet" href="#resources">SHEET A-100</a></header>
+<section class="ph pad"><span class="m" style="font-size:12px;letter-spacing:.08em">A-100 · RESOURCES</span><h1>Resources</h1><p>Everything you need to go from “how did they do that?” to trying it yourself.</p></section>
+<div class="rs">
+  <nav class="side" aria-label="Resources sections">
+    <button data-go="r-start">01 Start here</button>
+    <button data-go="r-setup">02 Setup guides</button>
+    <button data-go="r-prompt">03 Prompting basics</button>
+    <button data-go="r-ethics">04 Ethics &amp; academic use</button>
+    <button data-go="r-learn">05 Further learning</button>
+  </nav>
+  <div class="rmain">
+    <section id="r-start">
+      <span class="m" style="font-size:12px">01</span><h2>Start here: what do you need?</h2>
+      <p>Pick the level that matches your computer and how deep you want to go. Every example in the gallery is tagged with one of these.</p>
+      <div class="lv">
+        <div><span class="m" style="font-size:11px">LEVEL 1</span><b>Browser only</b><span style="font-size:14px;color:#333">Web-based image and video tools. Nothing to install — a good first step on any laptop.</span></div>
+        <div><span class="m" style="font-size:11px">LEVEL 2</span><b>Plug-ins</b><span style="font-size:14px;color:#333">AI add-ons inside Rhino or Revit, working from your own models.</span></div>
+        <div><span class="m" style="font-size:11px">LEVEL 3</span><b>Local GPU</b><span style="font-size:14px;color:#333">Open-source image models on your own machine. Most control, most setup.</span></div>
+      </div>
+    </section>
+    <section id="r-setup">
+      <span class="m" style="font-size:12px">02</span><h2>Setup guides</h2>
+      <div class="rows">
+        <a href="#resources"><span style="flex:1 1 300px">Free and student licences for common tools</span><span class="m" style="font-size:11px;color:#555;width:110px">LEVEL 1</span><span>→</span></a>
+        <details class="guide">
+          <summary><span style="flex:1 1 300px">McNeel's Rhino MCP — connecting an AI agent to Rhino</span><span class="m" style="font-size:11px;color:#555;width:110px">LEVEL 2</span><span class="pm" aria-hidden="true">+</span></summary>
+          <div class="gd">
+            <p class="m src">SOURCE: <a href="https://mcneel.github.io/RhinoAI/docs/getting-started/">McNeel's Rhino MCP — Getting Started ↗</a> · adapted and summarised by AI4DM</p>
+            <p>Rhino MCP is McNeel's official way to let an AI assistant work directly inside Rhino and Grasshopper — modelling, building definitions and organising layers from a chat.</p>
+            <div class="gcols">
+              <div><h3 class="m">YOU'LL NEED</h3><ul><li>Rhino 8, licensed, on Windows or an Apple silicon Mac (Intel Macs aren't supported)</li><li>An AI assistant that supports MCP — Claude Desktop is the simplest to start with</li></ul></div>
+              <div><h3 class="m">OTHER ASSISTANTS</h3><ul><li>Claude Code, OpenAI Codex and Gemini CLI in the terminal</li><li>GitHub Copilot in VS Code (Agent mode)</li><li>Cursor, or a local model running offline</li></ul><p style="font-size:13px;color:#555">Each one points its MCP settings at the same Rhino MCP router — McNeel has a page per assistant.</p></div>
+            </div>
+            <h3 class="m">SET UP WITH CLAUDE DESKTOP</h3>
+            <ol class="steps">
+              <li><b>Install Claude Desktop</b><span>Download it from claude.ai/download and sign in.</span></li>
+              <li><b>Add the Rhino connector</b><span>Download <code>connector.mcpb</code> from McNeel's RhinoAI GitHub releases. In Claude Desktop open Settings → Extensions → Advanced settings, choose Install Extension, pick the file and confirm.</span></li>
+              <li><b>Install the Rhino plug-in</b><span>In Rhino 8, open the Package Manager and search for <code>Rhino-MCP-Platform</code>. Or simply ask the connector to install it for you. Restart Rhino afterwards.</span></li>
+              <li><b>Start it in Rhino</b><span>Type <code>MCPStart</code> in Rhino's command line.</span></li>
+              <li><b>Try it</b><span>Open a new chat and ask Claude to model something from an image, build a Grasshopper definition, or sort your objects onto layers.</span></li>
+            </ol>
+            <div class="gcols">
+              <div><h3 class="m">USEFUL COMMANDS</h3><ul class="cmd"><li><code>MCPStart</code> start the plug-in in Rhino</li><li><code>yak update Rhino-MCP-Platform</code> update</li><li><code>yak uninstall Rhino-MCP-Platform</code> remove</li></ul></div>
+              <div><h3 class="m">IF SOMETHING'S OFF</h3><ul><li><b>The assistant can't see Rhino:</b> quit and reopen it, and check Settings → Extensions shows the Rhino3d connector as connected.</li><li><b>Changes don't appear:</b> check you're in the right Rhino window, run Zoom Extents, and look for hidden layers.</li><li><b>Want Rhino 9 WIP:</b> change the version from 8 to 9 in the connector's settings. Grasshopper 2 tools need Rhino 9 WIP.</li></ul></div>
+            </div>
+            <p class="m src">MORE FROM MCNEEL: <a href="https://mcneel.github.io/RhinoAI/docs/getting-started/connector/">Claude Desktop setup ↗</a> · <a href="https://mcneel.github.io/RhinoAI/docs/troubleshooting/">Troubleshooting ↗</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="r-prompt">
+      <span class="m" style="font-size:12px">03</span><h2>Prompting basics</h2>
+      <p>A good architectural prompt describes what a photographer and a set designer would need to know: the subject, its materials, the light, the camera and the mood.</p>
+      <div class="pr"><span>timber pavilion</span>·<span>charred cedar and glass</span>·<span>morning fog, soft side light</span>·<span>eye level, 35mm</span>·<span>quiet, misty</span></div>
+      <p class="m" style="font-size:12px;color:#555">SUBJECT · MATERIALS · LIGHT · CAMERA · MOOD</p>
+    </section>
+    <section id="r-ethics">
+      <span class="m" style="font-size:12px">04</span><h2>Ethics &amp; academic use</h2>
+      <p>Check your school's AI policy before using these tools for assessed work. Credit AI tools in your boards and process books, be ready to explain what you designed and what the tool generated, and remember that images from the web — including the ones in this gallery — belong to their creators.</p>
+    </section>
+    <section id="r-learn" style="border-bottom:0">
+      <span class="m" style="font-size:12px">05</span><h2>Further learning</h2>
+      <div class="rows">
+        <a href="#resources"><span style="flex:1 1 300px">Official documentation for each tool</span><span>→</span></a>
+        <a href="#resources"><span style="flex:1 1 300px">Tutorial channels worth following</span><span>→</span></a>
+        <a href="#resources"><span style="flex:1 1 300px">Courses and workshops</span><span>→</span></a>
+      </div>
+      <p class="m" style="font-size:11px;color:#555">Links to be added by the curator.</p>
+    </section>
+  </div>
+</div>
+<footer class="foot"><span>Guides are checked regularly. Spot something out of date? Let us know.</span><span><a href="#home">Report an issue</a><a href="#home">About</a></span></footer>
+</div>
+
+<!-- ============ GALLERY ============ -->
+<div class="view" id="v-gallery" hidden>
+<style>
+.gh{padding-block:56px 32px;border-bottom:1px solid #000;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.gh h1{font-size:clamp(40px,6vw,56px)}
+.gh p{margin:0;font-size:17px;max-width:680px}
+.seg{display:flex;border:1px solid #000}
+.seg button{border:0;background:#fff;padding:12px 20px;font:12px 'IBM Plex Mono',monospace;min-height:44px}
+.seg button+button{border-left:1px solid #000}
+.seg button.on{background:#000;color:#fff}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-bottom:1px solid #000}
+.cats button{border:0;border-right:1px solid #000;background:#fff;padding:22px 24px;text-align:left;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cats button:last-child{border-right:0}
+.cats button:hover{background:#f2f2f2}
+.cats button.on{background:#000;color:#fff}
+.cats b{font-size:17px;font-weight:500}
+.gbody{padding-block:40px 72px;display:flex;flex-direction:column;gap:24px}
+.idx{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:14px}
+.idx th,.idx td{border-bottom:1px solid #000;padding:14px 12px;text-align:left;vertical-align:top}
+.idx thead th{font:500 11px 'IBM Plex Mono',monospace;border-top:1px solid #000}
+.idx tbody th{font-weight:500}
+.idx tbody tr:hover{background:#f2f2f2}
+</style>
+<header class="top"><a class="brand" href="#home">AI4DM</a><nav><a href="#resources">Resources</a><a class="on" href="#gallery">Gallery</a><a href="#nodes">Nodes <span class="m" style="font-size:10px">SOON</span></a><a href="#home">About</a></nav><a class="sheet" href="#gallery">SHEET A-200</a></header>
+<section class="gh pad">
+  <div style="display:flex;flex-direction:column;gap:12px"><span class="m" style="font-size:12px;letter-spacing:.08em">A-200 · GALLERY</span><h1>Gallery</h1><p>AI examples from across social media and the web, credited to their creators. Ones you can follow step by step are marked Follow-along.</p></div>
+  <div class="seg" role="group" aria-label="View"><button id="vgrid" class="on" aria-pressed="true">GRID</button><button id="vidx" aria-pressed="false">INDEX</button></div>
+</section>
+<nav class="cats" id="cats" aria-label="Categories"></nav>
+<section class="gbody pad">
+  <div class="m" style="font-size:11px;color:#555"><span id="count"></span> · Sample entries — images, titles and creators are placeholders.</div>
+  <div class="cards" id="grid"></div>
+  <div style="overflow-x:auto" id="idxwrap" hidden>
+    <table class="idx"><thead><tr><th scope="col" style="width:8%">NO.</th><th scope="col" style="width:36%">TITLE</th><th scope="col" style="width:18%">CATEGORY</th><th scope="col" style="width:14%">SOURCE</th><th scope="col" style="width:24%">TOOLS</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+</section>
+<footer class="foot"><span>All examples link to and credit their original creators.</span><span><a href="#home">Suggest an example</a><a href="#home">Request a removal</a><a href="#home">About</a></span></footer>
+</div>
+
+<!-- ============ EXAMPLE ============ -->
+<div class="view" id="v-example" hidden>
+<style>
+.eh{padding-block:40px 32px;border-bottom:1px solid #000;display:flex;flex-direction:column;gap:16px}
+.eh h1{font-size:clamp(36px,5vw,52px);max-width:960px}
+.chip{padding:6px 10px;border:1px solid #000;font:11px 'IBM Plex Mono',monospace}
+.ebody{display:flex;flex-wrap:wrap;border-bottom:1px solid #000}
+.emain{flex:999 1 560px;padding:40px clamp(16px,4vw,48px);display:flex;flex-direction:column;gap:32px;border-right:1px solid #000}
+.vid{aspect-ratio:16/9;background:#C96E4A;border:1px solid #000;position:relative;display:flex;align-items:center;justify-content:center}
+.play{width:88px;height:88px;border-radius:50%;background:#fff;border:1px solid #000;display:flex;align-items:center;justify-content:center}
+.lab{margin:0;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em}
+.ts div{display:flex;gap:24px;padding:14px 0;border-top:1px solid #000;align-items:baseline}
+.aside{flex:1 1 340px;padding:40px clamp(16px,4vw,48px);display:flex;flex-direction:column;gap:40px}
+.spec{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+.spec th,.spec td{border-top:1px solid #000;padding:12px 0;text-align:left;vertical-align:top}
+.spec th{font:500 11px 'IBM Plex Mono',monospace;color:#555;width:42%}
+.lk a{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid #000;text-decoration:none}
+.lk a:last-child{border-bottom:1px solid #000}
+.lk a:hover{background:#f2f2f2}
+</style>
+<header class="top"><a class="brand" href="#home">AI4DM</a><nav><a href="#resources">Resources</a><a class="on" href="#gallery">Gallery</a><a href="#nodes">Nodes <span class="m" style="font-size:10px">SOON</span></a><a href="#home">About</a></nav><a class="sheet" href="#example">SHEET A-224</a></header>
+<section class="eh pad">
+  <div class="m" style="font-size:12px;display:flex;gap:8px"><a href="#gallery">GALLERY</a><span>/</span><span>E-024</span></div>
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px">
+    <h1>Napkin sketch to atmospheric render</h1>
+    <div style="display:flex;gap:8px"><span class="chip">SHOWCASE</span><span class="chip" style="background:#000;color:#fff">FOLLOW-ALONG</span></div>
+  </div>
+</section>
+<section class="ebody">
+  <div class="emain">
+    <div class="vid"><span class="tag">EMBEDDED FROM ORIGINAL SOURCE</span><button class="play" aria-label="Play video"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20 Z" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><h2 class="lab">CURATOR NOTE</h2><p style="margin:0;font-size:19px;max-width:760px">A loose hand sketch becomes a believable, moody render in a few passes. What makes it worth studying is how closely the output keeps the sketch's composition — the AI adds light, material and atmosphere without redesigning the building.</p></div>
+    <div class="ts"><h2 class="lab" style="margin-bottom:12px">TIMESTAMPS</h2>
+      <div><span class="m" style="width:56px;flex:none">0:00</span><span style="flex:1">The starting sketch and what the final image should feel like</span><span class="m" style="font-size:11px;color:#555">Paper</span></div>
+      <div><span class="m" style="width:56px;flex:none">1:20</span><span style="flex:1">Cleaning up the scan into line art</span><span class="m" style="font-size:11px;color:#555">Photoshop</span></div>
+      <div><span class="m" style="width:56px;flex:none">2:45</span><span style="flex:1">Locking the composition with ControlNet</span><span class="m" style="font-size:11px;color:#555">ComfyUI</span></div>
+      <div><span class="m" style="width:56px;flex:none">5:10</span><span style="flex:1">Prompting light, season and materials</span><span class="m" style="font-size:11px;color:#555">ComfyUI</span></div>
+      <div><span class="m" style="width:56px;flex:none">8:30</span><span style="flex:1">Comparing variations and final touch-ups</span><span class="m" style="font-size:11px;color:#555">Photoshop</span></div>
+    </div>
+  </div>
+  <aside class="aside">
+    <table class="spec"><tbody>
+      <tr><th scope="row">CREATOR</th><td>@creator</td></tr>
+      <tr><th scope="row">SOURCE</th><td><a href="#example">Instagram ↗</a></td></tr>
+      <tr><th scope="row">CATEGORY</th><td><a href="#gallery">Rendering</a></td></tr>
+      <tr><th scope="row">TOOLS</th><td>ComfyUI, ControlNet, Photoshop</td></tr>
+      <tr><th scope="row">ADDED</th><td>December 2026</td></tr>
+      <tr><th scope="row">LAST VERIFIED</th><td>December 2026</td></tr>
+    </tbody></table>
+    <div class="lk"><h2 class="lab" style="margin-bottom:12px">LEARN THE PIECES</h2><a href="#resources">What is ControlNet?<span>→</span></a><a href="#resources">Prompting light and materials<span>→</span></a></div>
+  </aside>
+</section>
+<section class="sec pad" style="border-bottom:0"><div class="sh"><h2>Related examples</h2></div><div class="cards" id="related"></div></section>
+<footer class="foot"><span>This work belongs to its creator and is embedded from its original source.</span><span><a href="#home">Request a removal</a><a href="#home">Report a broken link</a></span></footer>
+</div>
+
+<!-- ============ NODES ============ -->
+<div class="view" id="v-nodes" hidden>
+<style>
+.nd{min-height:calc(100svh - 62px);padding:80px clamp(16px,4vw,48px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;background-image:radial-gradient(#c8c8c8 1px,transparent 1px);background-size:24px 24px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;row-gap:24px}
+.node{background:#fff;border:1px solid #000;width:180px}
+.node .hd{padding:8px 12px;border-bottom:1px solid #000;font:11px 'IBM Plex Mono',monospace}
+.node .bd{padding:14px 12px;font-size:13px;color:#333;line-height:1.4}
+.wire{width:56px;height:1px;background:#000;position:relative}
+.wire::after{content:"";position:absolute;right:-4px;top:-4px;width:7px;height:7px;border:1px solid #000;border-radius:50%;background:#fff}
+.soon{background:#fff;border:1px solid #000;padding:32px 40px;max-width:640px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+</style>
+<header class="top"><a class="brand" href="#home">AI4DM</a><nav><a href="#resources">Resources</a><a href="#gallery">Gallery</a><a class="on" href="#nodes">Nodes <span class="m" style="font-size:10px">SOON</span></a><a href="#home">About</a></nav><a class="sheet" href="#nodes">SHEET A-300</a></header>
+<section class="nd">
+  <div class="chain">
+    <div class="node"><div class="hd">01 PROMPT</div><div class="bd">“timber pavilion, morning fog, soft light”</div></div><div class="wire"></div>
+    <div class="node"><div class="hd">02 GUIDE IMAGE</div><div class="bd">Your sketch or model view</div></div><div class="wire"></div>
+    <div class="node"><div class="hd">03 GENERATE</div><div class="bd">Model, style and strength</div></div><div class="wire"></div>
+    <div class="node"><div class="hd">04 OUTPUT</div><div style="height:80px;background:#C98B4E"></div></div>
+  </div>
+  <div class="soon"><span class="m" style="font-size:12px;letter-spacing:.08em">A-300 · COMING SOON</span><h1 style="font-size:48px">Nodes</h1><p style="margin:0;font-size:17px">A node-based playground for prompting and image generation. Connect steps, see how each one changes the result, and rebuild workflows from the gallery yourself.</p><a class="btn solid" href="#gallery">Explore the gallery meanwhile →</a></div>
+</section>
+<footer class="foot" style="margin-top:0"><span>All examples link to and credit their original creators.</span><span><a href="#home">About</a></span></footer>
+</div>
+
+<script>
+{
+const RG='Rhino & Grasshopper',R='Rendering',D='Drawings',O='Others';
+const EX=[
+ ['E-024','Napkin sketch to atmospheric render',R,'Instagram','ComfyUI · ControlNet','#C96E4A',1],
+ ['E-023','An LLM writing Grasshopper definitions from a brief',RG,'YouTube','Grasshopper · LLM','#4A6FA5',1],
+ ['E-022','Hand sketch to clean line drawing',D,'Instagram','Stable Diffusion','#D9A441',0],
+ ['E-021','Text prompts to urban speculations',O,'X','Midjourney','#A86A9E',0],
+ ['E-020','Massing model to walkthrough video',R,'LinkedIn','Rhino · Runway','#3F8F8A',0],
+ ['E-019','AI agent modelling directly in Rhino',RG,'YouTube','Rhino · MCP · LLM','#5B8DB8',0],
+ ['E-018','Axonometric diagrams in a consistent style',D,'Instagram','Midjourney · Illustrator','#E07B67',0],
+ ['E-017','Site photo to concept collage',O,'Instagram','Stable Diffusion','#7A8B4F',1],
+ ['E-016','One model, ten material styles',R,'Instagram','Veras · Rhino','#C98B4E',0],
+ ['E-015','Prompt-driven facade variations',RG,'LinkedIn','Grasshopper · ComfyUI','#6F8A4E',0],
+ ['E-014','Watercolour section perspectives',D,'YouTube','ComfyUI','#8FA876',0],
+ ['E-013','Clay model photos to material studies',O,'X','ComfyUI','#9C9A94',1]
+].map(([id,title,cat,src,tools,color,follow])=>({id,title,cat,src,tools,color,follow}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=e=>`<a class="card" href="#example"><div class="img" style="background:${e.color}"><span class="tag">${e.id}</span>${e.follow?'<span class="tag r">FOLLOW-ALONG</span>':''}</div><div class="b"><span class="k">${esc(e.cat.toUpperCase())}</span><span class="t">${esc(e.title)}</span><span class="s">@creator · ${esc(e.src)}</span></div></a>`;
+const $=id=>document.getElementById(id);
+
+$('latest').innerHTML=EX.slice(0,4).map(card).join('');
+$('related').innerHTML=[EX[4],EX[8],EX[9]].map(card).join('');
+
+/* gallery */
+let cat='All',view='grid';
+const CATS=['All',RG,R,D,O];
+function drawGallery(){
+  const list=cat==='All'?EX:EX.filter(e=>e.cat===cat);
+  $('cats').innerHTML=CATS.map(k=>`<button data-cat="${esc(k)}" class="${k===cat?'on':''}" aria-pressed="${k===cat}"><b>${esc(k)}</b><span class="m" style="font-size:11px">${String(k==='All'?EX.length:EX.filter(e=>e.cat===k).length).padStart(2,'0')}</span></button>`).join('');
+  $('count').textContent=`${list.length} EXAMPLE${list.length===1?'':'S'} · ${cat.toUpperCase()}`;
+  $('grid').innerHTML=list.map(card).join('');
+  $('rows').innerHTML=list.map(e=>`<tr><td class="m" style="font-size:12px">${e.id}</td><th scope="row"><a href="#example" style="text-decoration:none">${esc(e.title)}</a></th><td>${esc(e.cat)}</td><td>${esc(e.src)}</td><td class="m" style="font-size:12px;color:#555">${esc(e.tools)}</td></tr>`).join('');
+  $('grid').hidden=view!=='grid';$('idxwrap').hidden=view==='grid';
+  $('vgrid').classList.toggle('on',view==='grid');$('vidx').classList.toggle('on',view!=='grid');
+  $('vgrid').setAttribute('aria-pressed',view==='grid');$('vidx').setAttribute('aria-pressed',view!=='grid');
+}
+$('cats').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){cat=b.dataset.cat;drawGallery()}});
+$('vgrid').addEventListener('click',()=>{view='grid';drawGallery()});
+$('vidx').addEventListener('click',()=>{view='index';drawGallery()});
+drawGallery();
+
+/* resources side menu */
+document.querySelector('.side').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  document.querySelectorAll('.side button').forEach(x=>x.classList.toggle('on',x===b));
+  $(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+
+/* router */
+const VIEWS=['home','resources','gallery','example','nodes'];
+function route(){
+  const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';
+  VIEWS.forEach(n=>$('v-'+n).hidden=n!==v);
+  document.title=v==='home'?'AI4DM':`${v[0].toUpperCase()+v.slice(1)} — AI4DM`;
+  window.scrollTo(0,0);onScroll();
+}
+addEventListener('hashchange',route);
+
+/* home: title split on scroll */
+const mq=matchMedia('(prefers-reduced-motion: reduce)');
+const ai=$('ai'),dm=$('dm'),hint=$('hint'),bld=$('bld');
+function onScroll(){
+  if($('v-home').hidden)return;
+  const p=mq.matches?0:Math.max(0,Math.min(1,scrollY/1100)),e=p**5,D=innerHeight*.75;
+  ai.style.transform=`translateY(${(-e*D).toFixed(1)}px)`;
+  dm.style.transform=`translateY(${(e*D).toFixed(1)}px)`;
+  hint.style.opacity=Math.max(0,1-p*2.5);bld.style.opacity=Math.max(0,1-p*1.6);
+}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* home: scrambling tool names, timed to each label's rise loop */
+const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/_<>';
+const labels=[...document.querySelectorAll('.rise')].map(r=>({el:r.querySelector('b'),n:r.dataset.n,d:parseFloat(r.style.getPropertyValue('--d')),dl:parseFloat(r.style.getPropertyValue('--dl'))}));
+const t0=performance.now();let timer=null;
+function tick(){
+  if($('v-home').hidden)return;
+  const t=(performance.now()-t0)/1000,k=Math.floor(t*16);
+  labels.forEach((L,j)=>{
+    const ph=((((t-L.dl)%L.d)+L.d)%L.d)/L.d;
+    let shown=1;if(ph<.22)shown=ph/.22;else if(ph>.86)shown=Math.max(0,(.98-ph)/.12);
+    const keep=Math.floor(shown*L.n.length);
+    L.el.textContent=shown>=1?L.n:L.n.split('').map((c,i)=>(i<keep||c===' '||c==='+')?c:CH[(k*7+i*13+j*31)%CH.length]).join('');
+  });
+}
+function motion(){clearInterval(timer);if(!mq.matches)timer=setInterval(tick,60);else labels.forEach(L=>L.el.textContent=L.n);onScroll()}
+mq.addEventListener?.('change',motion);
+
+/* home: building drawn one line at a time */
+const bsvg=document.querySelector('#bld svg');
+const lns=[...bsvg.querySelectorAll('.ln')],occs=[...bsvg.querySelectorAll('.occ')];
+const lens=lns.map(p=>p.getTotalLength());
+const GAP=.06,CYC=15,D0=.17,D1=.64,DRAW=(D1-D0)*CYC,SLOW=.05;
+const speed=lens.reduce((a,b)=>a+b,0)/(DRAW-GAP*lns.length);
+let acc=0;const seq=lens.map(l=>{const st=acc,du=l/speed;acc+=du+GAP;return{st,du}});
+lns.forEach((p,i)=>{p.style.strokeDasharray=lens[i]+' '+lens[i]});
+let raf=0;const b0=performance.now();let bh=0;
+function setOcc(o){occs.forEach(e=>e.style.opacity=o)}
+function place(y,bl,op){bsvg.style.transform=y?`translateY(${y.toFixed(1)}px) scaleY(${(1+bl/40).toFixed(3)})`:'';bsvg.style.filter=bl?`blur(${bl.toFixed(1)}px)`:'';bsvg.style.opacity=op}
+function frame(now){
+  raf=requestAnimationFrame(frame);
+  if($('v-home').hidden)return;
+  const t=((now-b0)/1000)%CYC,w=t/CYC,u=w<.74?w*.55/.74:.55+(w-.74)*.45/.26,m=.5-u;
+  if(!bh)bh=bsvg.getBoundingClientRect().height||400;
+  const Hh=innerHeight+bh+80;
+  const e=Math.abs(m),bl=e>.3?(e-.3)/.2*14:0,op=e>.38?Math.max(0,1-(e-.38)/.12):1;
+  place(Hh*(SLOW*m+(1-SLOW)*4*m*m*m),bl,op);
+  const td=t-D0*CYC;
+  lns.forEach((p,i)=>{const k=td<=0?0:Math.max(0,Math.min(1,(td-seq[i].st)/seq[i].du));p.style.strokeDashoffset=lens[i]*(1-k)});
+  setOcc(td<DRAW?0:Math.min(1,(td-DRAW)/.4));
+}
+addEventListener('resize',()=>{bh=0});
+function drawMotion(){
+  cancelAnimationFrame(raf);
+  if(mq.matches){lns.forEach(p=>{p.style.strokeDasharray='none';p.style.strokeDashoffset=0});setOcc(1);place(0,0,1)}
+  else{lns.forEach((p,i)=>p.style.strokeDasharray=lens[i]+' '+lens[i]);raf=requestAnimationFrame(frame)}
+}
+mq.addEventListener?.('change',drawMotion);
+drawMotion();
+
+/* home: aura brush painted inside the title letters, leaving a fading trail */
+const tsp=[$('ai'),$('dm')];
+const PAL=[[232,197,71],[46,140,131],[27,74,107],[240,134,58],[217,64,58],[233,184,143]];
+const LIFE=1800;let pts=[],last=null,dist=0,araf=0;
+function tone(d){const f=(d/320)%PAL.length,i=Math.floor(f),k=f-i,a=PAL[i],b=PAL[(i+1)%PAL.length];return a.map((v,j)=>Math.round(v+(b[j]-v)*k)).join(',')}
+function auraFrame(now){
+  pts=pts.filter(p=>now-p.t<LIFE);
+  tsp.forEach(el=>{
+    const r=el.getBoundingClientRect();
+    el.style.backgroundImage=pts.slice().reverse().map(p=>{const a=(1-(now-p.t)/LIFE),x=(p.x-r.left).toFixed(0),y=(p.y-r.top).toFixed(0);
+      return `radial-gradient(circle ${p.r}px at ${x}px ${y}px,rgba(${p.c},${(a*.95).toFixed(2)}) 0%,rgba(${p.c},${(a*.5).toFixed(2)}) 45%,rgba(${p.c},0) 100%)`}).join(',')||'none';
+  });
+  araf=pts.length?requestAnimationFrame(auraFrame):0;
+}
+document.querySelector('.hero').addEventListener('pointermove',e=>{
+  const t=document.querySelector('.title h1').getBoundingClientRect();
+  if(e.clientX<t.left-150||e.clientX>t.right+150||e.clientY<t.top-150||e.clientY>t.bottom+150){last=null;return}
+  const x=e.clientX,y=e.clientY,now=performance.now();
+  if(last){const l=Math.hypot(x-last[0],y-last[1]);if(l<10)return;dist+=l}
+  pts.push({x,y,t:now,c:tone(dist),r:Math.round(150+30*Math.sin(dist/90))});
+  if(pts.length>70)pts.shift();
+  last=[x,y];
+  if(!araf)araf=requestAnimationFrame(auraFrame);
+});
+document.querySelector('.hero').addEventListener('pointerleave',()=>{last=null});
+motion();route();
+}
+</script>
+</body>
+</html>
